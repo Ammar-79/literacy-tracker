@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everyday Reading: practice and progress</title>
+<meta name="claude:search" content="A reading practice and progress tracker for adults building functional literacy. Learners read short notices and forms, medicine labels, and bus and metro timetables, then answer questions and see their progress. Large readable text, read-aloud button, works like a literacy workbook or adult education trainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#F4F7F9;--surface:#fff;--ink:#14283A;--muted:#4A5F70;--line:#C9D5DE;--brand:#0B5E73;--brand-ink:#fff;--mark:#FFD23F;--ok:#17703A;--okbg:#E3F4E8;--bad:#A52A1F;--badbg:#FBE7E4;--fs:19px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1A24;--surface:#16262F;--ink:#EBF2F7;--muted:#9FB4C3;--line:#2C424F;--brand:#5CC3D9;--brand-ink:#08222B;--mark:#E6B800;--ok:#6FD08F;--okbg:#14301F;--bad:#FF9A8F;--badbg:#3A1B18}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1A24;--surface:#16262F;--ink:#EBF2F7;--muted:#9FB4C3;--line:#2C424F;--brand:#5CC3D9;--brand-ink:#08222B;--mark:#E6B800;--ok:#6FD08F;--okbg:#14301F;--bad:#FF9A8F;--badbg:#3A1B18}
+*{box-sizing:border-box}
+html{font-size:var(--fs);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;line-height:1.55}
+main,header .in{max-width:44rem;margin:0 auto;padding:0 1rem}
+main{padding-bottom:3rem}
+header{background:var(--brand);color:var(--brand-ink)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+header b{font-size:1.1rem}
+.sz{display:flex;gap:.4rem}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.sz button{background:transparent;border:2px solid currentColor;border-radius:.5rem;min-width:2.6rem;min-height:2.6rem;font-weight:700}
+h1{font-size:1.7rem;line-height:1.25;margin:1.4rem 0 .4rem}
+h2{font-size:1.25rem;margin:1.6rem 0 .6rem}
+p{margin:.4rem 0}.muted{color:var(--muted)}
+.bar{height:1rem;background:var(--line);border-radius:.5rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}
+.stats div{min-width:6rem}.stats b{display:block;font-size:1.8rem;line-height:1.1}
+.cat{border-left:.5rem solid var(--brand);background:var(--surface);padding:.8rem 1rem;margin:.9rem 0;border-radius:.2rem .8rem .8rem .2rem}
+.cat h3{margin:0 0 .3rem;font-size:1.1rem}
+.act{display:flex;justify-content:space-between;align-items:center;gap:.8rem;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:.7rem;padding:.7rem .9rem;margin:.5rem 0;min-height:3.2rem}
+.act:hover{border-color:var(--brand)}
+.act small{display:block;color:var(--muted)}
+.tag{white-space:nowrap;font-weight:700;font-size:.85rem;padding:.2rem .6rem;border-radius:1rem;border:2px solid var(--line)}
+.tag.done{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:.7rem;padding:.7rem 1.2rem;font-weight:700;min-height:3rem}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.doc{background:var(--surface);border:2px solid var(--ink);border-radius:.4rem;padding:1rem 1.2rem;margin:1rem 0}
+.doc h3{margin:0 0 .5rem;font-size:1.2rem;border-bottom:3px solid var(--mark);padding-bottom:.3rem}
+.doc h4{margin:.8rem 0 .2rem;font-size:1rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+th{background:var(--bg)}
+.field{border-bottom:2px dashed var(--muted);min-width:8rem;display:inline-block;margin-left:.4rem}
+.q{margin:1.4rem 0}
+.q>b{display:block;margin-bottom:.5rem}
+.opt{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:.7rem;padding:.7rem .9rem;margin:.4rem 0;min-height:3rem}
+.opt:not([disabled]):hover{border-color:var(--brand)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.why{padding:.2rem 0 0 .2rem;font-weight:700}
+.why.ok{color:var(--ok)}.why.no{color:var(--bad)}
+.result{background:var(--surface);border:3px solid var(--ok);border-radius:.8rem;padding:1rem 1.2rem;margin:1.5rem 0}
+.result b{font-size:1.4rem}
+.back{background:none;border:0;color:var(--brand);font-weight:700;padding:.8rem 0;text-decoration:underline;min-height:3rem}
+.conf{background:var(--badbg);border:2px solid var(--bad);padding:.8rem 1rem;border-radius:.7rem;margin-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.row,.back{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Everyday Reading</b><div class="sz" role="group" aria-label="Text size"><button id="sm" aria-label="Smaller text">A−</button><button id="lg" aria-label="Larger text">A+</button></div></div></header>
+<main id="app" aria-live="polite"></main>
+<script>
+var CATS={read:"Notices and forms",med:"Medicine labels",go:"Bus and metro"};
+var A=[
+{id:"notice",cat:"read",title:"A notice on a door",time:"3 min",
+body:`<div class="doc"><h3>NOTICE</h3><p>The health clinic will be <b>closed on Friday 20 March</b> for staff training.</p><p>Please come on Thursday or Monday instead.</p><p>For emergencies, go to the hospital.</p><p>Questions? Call 555 0142.</p></div>`,
+qs:[["On which day is the clinic closed?",["Thursday","Friday","Monday"],1,"The notice says it is closed on Friday 20 March."],["What should you do in an emergency?",["Wait until Monday","Call the clinic","Go to the hospital"],2,"The notice says: for emergencies, go to the hospital."],["Who do you call if you have a question?",["555 0142","20 March","The hospital"],0,"The phone number is 555 0142."]]},
+{id:"form",cat:"read",title:"Filling in a form",time:"4 min",
+body:`<div class="doc"><h3>Library membership form</h3><p>Family name:<span class="field"></span></p><p>First name:<span class="field"></span></p><p>Date of birth (day / month / year):<span class="field"></span></p><p>Signature:<span class="field"></span></p><p class="muted">Example: a person born on 05/11/1980 was born on the 5th of November, 1980.</p></div>`,
+qs:[["What do you write in “Signature”?",["Your date of birth","Your name, written by hand","Your phone number"],1,"A signature is your name written by hand."],["The form says day / month / year. In 14/02/1975, which number is the month?",["14","02","1975"],1,"Day is 14, month is 02 (February), year is 1975."],["Which box is for the name you share with your family?",["First name","Family name","Signature"],1,"Family name is the name shared with your family."]]},
+{id:"pain",cat:"med",title:"Tablet box: paracetamol",time:"4 min",
+body:`<div class="doc"><h3>Paracetamol 500 mg tablets</h3><h4>Who can take it</h4><p>Adults and children over 12 years.</p><h4>How to take it</h4><p>Take 1 or 2 tablets every 4 to 6 hours, only if needed. <b>Do not take more than 8 tablets in 24 hours.</b></p><h4>Warnings</h4><p>Do not take with other medicines that contain paracetamol. Ask a doctor first if you have liver problems. Not for children under 12.</p><h4>Storage</h4><p>Keep in a cool, dry place. Keep out of reach of children.</p><p><b>Exp: 08/2027</b></p></div>`,
+qs:[["What is the most tablets you can take in 24 hours?",["2","6","8"],2,"The label says not more than 8 tablets in 24 hours."],["You took 2 tablets at noon. What is the earliest you can take more?",["1 pm","4 pm","Right away"],1,"You must wait at least 4 hours, so 4 pm."],["“Exp: 08/2027” means…",["Use it before August 2027","Take it for 8 days","Buy it in 2027"],0,"Exp means expiry: use it before August 2027."],["Can a 9-year-old child take these tablets?",["Yes","No"],1,"The label says not for children under 12."]]},
+{id:"syrup",cat:"med",title:"Bottle: cough syrup",time:"4 min",
+body:`<div class="doc"><h3>Cough syrup 100 ml</h3><h4>Dose (adults)</h4><p>Take <b>10 ml</b> (two 5 ml spoonfuls) <b>3 times a day</b> after food.</p><h4>Directions</h4><p>Shake well before use. Use only the measuring spoon in the box.</p><h4>Warnings</h4><p>May cause drowsiness. <b>Do not drive</b> or use machines after taking it. Do not use for more than 7 days. If the cough continues, see a doctor.</p></div>`,
+qs:[["How much syrup is one dose?",["5 ml","10 ml","100 ml"],1,"One dose is 10 ml, which is two 5 ml spoonfuls."],["How many times a day can you take it?",["1","3","10"],1,"The label says 3 times a day."],["After taking it you feel sleepy. What should you do?",["Drive carefully","Do not drive","Take more"],1,"The label warns: do not drive."],["After 7 days your cough is still bad. What should you do?",["Keep taking it","See a doctor","Take a double dose"],1,"The label says to see a doctor."]]},
+{id:"bus",cat:"go",title:"Bus timetable: Route 12",time:"5 min",
+body:`<div class="doc"><h3>Route 12: Central Station to Market Square</h3><div class="scroll"><table><tr><th>Leaves Central Station</th><th>Arrives Market Square</th></tr><tr><td>7:10 am</td><td>7:35 am</td></tr><tr><td>7:40 am</td><td>8:05 am</td></tr><tr><td>8:10 am</td><td>8:35 am</td></tr><tr><td>8:40 am</td><td>9:05 am</td></tr><tr><td>9:10 am</td><td>9:35 am</td></tr></table></div><p><b>Monday to Saturday.</b> No service on Sundays and public holidays.</p></div>`,
+qs:[["How long does the trip take?",["15 minutes","25 minutes","35 minutes"],1,"7:10 to 7:35 is 25 minutes."],["You must be at Market Square by 9:00 am. What is the latest bus you can take from Central Station?",["8:10 am","8:40 am","9:10 am"],0,"The 8:10 bus arrives at 8:35. The 8:40 bus arrives at 9:05, which is too late."],["Does Route 12 run on Sunday?",["Yes","No"],1,"The timetable says no service on Sundays."]]},
+{id:"metro",cat:"go",title:"Metro: Line 2",time:"5 min",
+body:`<div class="doc"><h3>Metro Line 2</h3><div class="scroll"><table><tr><th>Stop</th><th>Stop name</th></tr><tr><td>1</td><td>Airport</td></tr><tr><td>2</td><td>North Gate</td></tr><tr><td>3</td><td>City Hall</td></tr><tr><td>4</td><td>Old Town</td></tr><tr><td>5</td><td>University</td></tr><tr><td>6</td><td>South Park</td></tr></table></div><p><b>Trains:</b> every 6 minutes.</p><p><b>First train:</b> 5:30 am. <b>Last train:</b> midnight.</p><p><b>Ticket:</b> one ride costs 8. Children under 6 ride free.</p></div>`,
+qs:[["You are at City Hall. How many stops to University?",["1","2","3"],1,"City Hall, then Old Town, then University: 2 stops."],["It is 12:30 am. Can you take the metro?",["Yes","No, the last train left at midnight"],1,"The last train is at midnight."],["How often does a train come?",["Every 6 minutes","Every 60 minutes","Once a day"],0,"Trains come every 6 minutes."],["Which direction is the Airport from North Gate?",["Before it, at stop 1","After it, at stop 6"],0,"The Airport is stop 1, just before North Gate."]]}
+];
+var S={p:{},days:[]},fs=19,cur=null,ans={},conf=false,saved=false;
+try{var r=localStorage.getItem("er1");if(r){var o=JSON.parse(r);S=o.s||S;fs=o.fs||fs}}catch(e){}
+function store(){try{localStorage.setItem("er1",JSON.stringify({s:S,fs:fs}))}catch(e){}}
+function size(n){fs=Math.max(16,Math.min(26,fs+n));document.documentElement.style.setProperty("--fs",fs+"px");store()}
+document.documentElement.style.setProperty("--fs",fs+"px");
+document.getElementById("sm").onclick=function(){size(-2)};
+document.getElementById("lg").onclick=function(){size(2)};
+var app=document.getElementById("app");
+function home(){
+var done=0,right=0,tot=0;
+A.forEach(function(a){var p=S.p[a.id];if(p){done++;right+=p.best;tot+=p.n}});
+var pct=Math.round(done/A.length*100),acc=tot?Math.round(right/tot*100):0;
+var h='<h1>Your reading progress</h1><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Activities finished"><i style="width:'+pct+'%"></i></div>';
+h+='<div class="stats"><div><b>'+done+' of '+A.length+'</b>activities done</div><div><b>'+acc+'%</b>correct answers</div><div><b>'+S.days.length+'</b>days practised</div></div>';
+if(!done)h+='<p>Welcome. Pick any activity below to start. There are no wrong places to begin.</p>';
+var next=A.find(function(a){return !S.p[a.id]});
+if(next)h+='<div class="row"><button class="btn" data-open="'+next.id+'">'+(done?"Continue: ":"Start: ")+next.title+'</button></div>';
+else h+='<p><b>You finished every activity.</b> Open any one to try for a better score.</p>';
+Object.keys(CATS).forEach(function(c){
+var L=A.filter(function(a){return a.cat==c}),d=L.filter(function(a){return S.p[a.id]}).length;
+h+='<section class="cat"><h3>'+CATS[c]+'</h3><p class="muted">'+d+' of '+L.length+' done</p>';
+L.forEach(function(a){var p=S.p[a.id];
+h+='<button class="act" data-open="'+a.id+'"><span>'+a.title+'<small>'+a.time+'</small></span><span class="tag'+(p?' done':'')+'">'+(p?'Best '+p.best+' of '+p.n:'Not started')+'</span></button>'});
+h+='</section>'});
+h+='<div class="row"><button class="btn alt" data-reset="1">Clear my progress</button></div>';
+if(conf)h+='<div class="conf"><p>This erases all your scores on this device. Are you sure?</p><div class="row"><button class="btn" data-reset="2">Yes, clear it</button><button class="btn alt" data-reset="0">No, keep it</button></div></div>';
+return h}
+function act(){
+var a=cur,n=a.qs.length,h='<button class="back" data-home="1">Back to my progress</button><h1>'+a.title+'</h1><p class="muted">Read first. Then answer the questions below.</p>';
+h+='<div class="row"><button class="btn alt" data-speak="1">Read it aloud</button></div>'+'<div id="doc">'+a.body+'</div><h2>Questions</h2>';
+var got=0,cnt=0;
+a.qs.forEach(function(q,i){
+h+='<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>';
+q[1].forEach(function(t,j){
+var c="opt",d="";
+if(ans[i]!==undefined){d=" disabled";if(j==q[2])c+=" ok";else if(j==ans[i])c+=" no"}
+h+='<button class="'+c+'"'+d+' data-q="'+i+'" data-o="'+j+'">'+t+'</button>'});
+if(ans[i]!==undefined){cnt++;var ok=ans[i]==q[2];if(ok)got++;
+h+='<p class="why '+(ok?'ok':'no')+'">'+(ok?'Correct. ':'Not quite. ')+q[3]+'</p>'}
+h+='</div>'});
+if(cnt==n){
+if(!saved){saved=true;var p=S.p[a.id]||{best:0,n:n};p.best=Math.max(p.best,got);p.n=n;S.p[a.id]=p;
+var t=new Date().toISOString().slice(0,10);if(S.days.indexOf(t)<0)S.days.push(t);store()}
+h+='<div class="result"><b>You got '+got+' of '+n+'.</b><p>'+(got==n?'Perfect. Well done.':got>=n/2?'Good work. Read the text again and try for a better score.':'Keep going. Read the text again slowly, then try once more.')+'</p><div class="row"><button class="btn" data-retry="1">Try again</button><button class="btn alt" data-home="1">Back to my progress</button></div></div>'}
+return h}
+function render(){app.innerHTML=cur?act():home()}
+app.addEventListener("click",function(e){
+var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+if(d.open){cur=A.find(function(a){return a.id==d.open});ans={};saved=false;render();scrollTo(0,0)}
+else if(d.home){cur=null;render();scrollTo(0,0)}
+else if(d.retry){ans={};saved=false;render();scrollTo(0,0)}
+else if(d.q!==undefined){if(ans[d.q]===undefined){ans[d.q]=+d.o;render()}}
+else if(d.reset){if(d.reset=="1")conf=true;else if(d.reset=="2"){S={p:{},days:[]};conf=false;store()}else conf=false;render()}
+else if(d.speak){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(document.getElementById("doc").innerText);u.rate=.85;speechSynthesis.speak(u)}catch(x){}}
+});
+render();
+</script>
+</body>
+</html>
