@@ -86,11 +86,12 @@ qs:[["How much syrup is one dose?",["5 ml","10 ml","100 ml"],1,"One dose is 10 m
 {id:"bus",cat:"go",title:"Bus timetable: Route 12",time:"5 min",
 body:`<div class="doc"><h3>Route 12: Central Station to Market Square</h3><div class="scroll"><table><tr><th>Leaves Central Station</th><th>Arrives Market Square</th></tr><tr><td>7:10 am</td><td>7:35 am</td></tr><tr><td>7:40 am</td><td>8:05 am</td></tr><tr><td>8:10 am</td><td>8:35 am</td></tr><tr><td>8:40 am</td><td>9:05 am</td></tr><tr><td>9:10 am</td><td>9:35 am</td></tr></table></div><p><b>Monday to Saturday.</b> No service on Sundays and public holidays.</p></div>`,
 qs:[["How long does the trip take?",["15 minutes","25 minutes","35 minutes"],1,"7:10 to 7:35 is 25 minutes."],["You must be at Market Square by 9:00 am. What is the latest bus you can take from Central Station?",["8:10 am","8:40 am","9:10 am"],0,"The 8:10 bus arrives at 8:35. The 8:40 bus arrives at 9:05, which is too late."],["Does Route 12 run on Sunday?",["Yes","No"],1,"The timetable says no service on Sundays."]]},
-{id:"metro",cat:"go",title:"Metro: Line 2",time:"5 min",
+,{id:"metro",cat:"go",title:"Metro: Line 2",time:"5 min",
 body:`<div class="doc"><h3>Metro Line 2</h3><div class="scroll"><table><tr><th>Stop</th><th>Stop name</th></tr><tr><td>1</td><td>Airport</td></tr><tr><td>2</td><td>North Gate</td></tr><tr><td>3</td><td>City Hall</td></tr><tr><td>4</td><td>Old Town</td></tr><tr><td>5</td><td>University</td></tr><tr><td>6</td><td>South Park</td></tr></table></div><p><b>Trains:</b> every 6 minutes.</p><p><b>First train:</b> 5:30 am. <b>Last train:</b> midnight.</p><p><b>Ticket:</b> one ride costs 8. Children under 6 ride free.</p></div>`,
 qs:[["You are at City Hall. How many stops to University?",["1","2","3"],1,"City Hall, then Old Town, then University: 2 stops."],["It is 12:30 am. Can you take the metro?",["Yes","No, the last train left at midnight"],1,"The last train is at midnight."],["How often does a train come?",["Every 6 minutes","Every 60 minutes","Once a day"],0,"Trains come every 6 minutes."],["Which direction is the Airport from North Gate?",["Before it, at stop 1","After it, at stop 6"],0,"The Airport is stop 1, just before North Gate."]]}
 ];
 var S={p:{},days:[]},fs=19,cur=null,ans={},conf=false,saved=false;
+var shown=false;
 try{var r=localStorage.getItem("er1");if(r){var o=JSON.parse(r);S=o.s||S;fs=o.fs||fs}}catch(e){}
 function store(){try{localStorage.setItem("er1",JSON.stringify({s:S,fs:fs}))}catch(e){}}
 function size(n){fs=Math.max(16,Math.min(26,fs+n));document.documentElement.style.setProperty("--fs",fs+"px");store()}
@@ -119,7 +120,10 @@ if(conf)h+='<div class="conf"><p>This erases all your scores on this device. Are
 return h}
 function act(){
 var a=cur,n=a.qs.length,h='<button class="back" data-home="1">Back to my progress</button><h1>'+a.title+'</h1><p class="muted">Read first. Then answer the questions below.</p>';
-h+='<div class="row"><button class="btn alt" data-speak="1">Read it aloud</button></div>'+'<div id="doc">'+a.body+'</div><h2>Questions</h2>';
+h+='<section class="cat"><h3>Where to get help</h3><p>Adult Learning Centre</p><p>Phone: 555 0100</p><p class="muted">Open Monday to Friday, 9 am to 5 pm.</p></section>';
+h+='<div class="row"><button class="btn alt" data-speak="1">Read it aloud</button></div>'+'<div id="doc">'+a.body+'</div>';
+if(!shown){return h+'<div class="row"><button class="btn" data-show="1">I have read it. Show the questions</button></div>'}
+h+='<h2>Questions</h2>';
 var got=0,cnt=0;
 a.qs.forEach(function(q,i){
 h+='<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>';
@@ -138,7 +142,8 @@ return h}
 function render(){app.innerHTML=cur?act():home()}
 app.addEventListener("click",function(e){
 var t=e.target.closest("button");if(!t)return;var d=t.dataset;
-if(d.open){cur=A.find(function(a){return a.id==d.open});ans={};saved=false;render();scrollTo(0,0)}
+if(d.open){cur=A.find(function(a){return a.id==d.open});ans={};saved=false;shown=false;render();scrollTo(0,0)}
+else if(d.show){shown=true;render()}
 else if(d.home){cur=null;render();scrollTo(0,0)}
 else if(d.retry){ans={};saved=false;render();scrollTo(0,0)}
 else if(d.q!==undefined){if(ans[d.q]===undefined){ans[d.q]=+d.o;render()}}
